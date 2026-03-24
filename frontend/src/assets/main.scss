@@ -1,0 +1,205 @@
+// Clinical Tech Palette
+$primary: #06B6D4; // Cian Médico
+$dark: #1E293B; // Azul Navy 
+$secondary: #64748B; // Slate Gray for secondary info
+$light: #F8FAFC; // Blanco Humo
+$body-bg: #F8FAFC;
+$body-color: #1E293B;
+$border-color: #E2E8F0; // Gris Borde
+$card-border: #E2E8F0;
+
+body {
+  background-color: $body-bg;
+  color: $body-color;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border-color: #dbe5ef;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 0 0.2rem rgba(6, 182, 212, 0.18);
+}
+
+.btn {
+  border-radius: 999px;
+}
+
+.table thead th {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.zoe-shadow {
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+}
+
+// =====================================
+// Dark Mode Overrides for Hardcoded Utils
+// =====================================
+[data-bs-theme="dark"] {
+  body {
+    background-color: #0F172A !important; // Deep space slate
+    color: #F1F5F9 !important; // Bright smoke
+  }
+
+  .bg-white {
+    background-color: #1E293B !important; // Azul Navy for cards
+  }
+
+  .bg-light {
+    background-color: #334155 !important; // Slate Lighter
+  }
+
+  .btn-light {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+  }
+
+  .btn-light:hover,
+  .btn-light:focus,
+  .btn-light:active {
+    background-color: #475569 !important;
+    border-color: #64748b !important;
+    color: #f8fafc !important;
+  }
+
+  .btn-outline-secondary {
+    border-color: #64748b !important;
+    color: #cbd5e1 !important;
+  }
+
+  .btn-outline-secondary:hover {
+    background-color: #334155 !important;
+    border-color: #64748b !important;
+    color: #f8fafc !important;
+  }
+
+  .text-dark {
+    color: #F8FAFC !important;
+  }
+
+  .text-muted {
+    color: #adb5bd !important;
+  }
+
+  .border {
+    border-color: #3f3f3f !important;
+  }
+  
+  .border-bottom {
+    border-color: #3f3f3f !important;
+  }
+
+  .border-top {
+    border-color: #3f3f3f !important;
+  }
+
+  .border-end {
+    border-color: #3f3f3f !important;
+  }
+
+  .border-light {
+    border-color: #334155 !important;
+  }
+
+  .shadow, .zoe-shadow, .zoe-shadow-sm, .shadow-sm, .shadow-lg {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6) !important;
+  }
+
+  .zoe-glass-nav {
+    background: rgba(30, 30, 30, 0.85) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+  }
+
+  input, select, textarea {
+    background-color: #2b2b2b !important;
+    color: #e0e0e0 !important;
+    border-color: #3f3f3f !important;
+    
+    &::placeholder {
+      color: #7b7b7b !important;
+    }
+  }
+
+  .input-group-text {
+    background-color: #334155 !important;
+    border-color: #3f3f3f !important;
+    color: #cbd5e1 !important;
+  }
+
+  .card, .base-card, .zoe-card {
+    background-color: #1E293B !important;
+    border: 1px solid #334155 !important;
+    color: #F1F5F9 !important;
+  }
+
+  table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e0e0e0;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.075);
+    border-color: #3f3f3f !important;
+    
+    th, td {
+      border-color: #3f3f3f !important;
+    }
+    
+    thead th {
+      color: #adb5bd !important;
+    }
+  }
+
+  .nav-link {
+    color: #adb5bd !important;
+    &:hover {
+      color: #fff !important;
+    }
+    &.active {
+      background-color: rgba(13, 110, 253, 0.15) !important;
+      color: #fff !important;
+    }
+  }
+
+  .list-group-item {
+    background-color: transparent !important;
+    border-color: #334155 !important;
+    color: #F1F5F9 !important;
+  }
+}
+
+
+.zoe-card {
+  border: 1px solid $card-border;
+  border-radius: 14px;
+  background-color: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.zoe-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -2px rgba(15, 23, 42, 0.05);
+}
+
+/* Pulse Animation for Critical Badges */
+@keyframes pulse-danger {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(220, 53, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+.badge-pulse {
+  animation: pulse-danger 2s infinite;
+}

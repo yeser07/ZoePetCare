@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Providers;
+
+use App\Application\Contracts\AuthServiceInterface;
+use App\Application\Contracts\CitaRepositoryInterface;
+use App\Application\Contracts\CitaServiceInterface;
+use App\Application\Contracts\ClienteRepositoryInterface;
+use App\Application\Contracts\ClienteServiceInterface;
+use App\Application\Contracts\ConsultaArchivoRepositoryInterface;
+use App\Application\Contracts\ConsultaMedicaRepositoryInterface;
+use App\Application\Contracts\ConsultaVetServiceInterface;
+use App\Application\Contracts\DashboardServiceInterface;
+use App\Application\Contracts\DesparasitacionRepositoryInterface;
+use App\Application\Contracts\DesparasitacionVetServiceInterface;
+use App\Application\Contracts\EspecieRepositoryInterface;
+use App\Application\Contracts\EspecieServiceInterface;
+use App\Application\Contracts\ExpedienteRepositoryInterface;
+use App\Application\Contracts\ExpedienteServiceInterface;
+use App\Application\Contracts\GroomingRepositoryInterface;
+use App\Application\Contracts\GroomingServiceInterface;
+use App\Application\Contracts\HospitalizacionRepositoryInterface;
+use App\Application\Contracts\HospitalizacionVetServiceInterface;
+use App\Application\Contracts\JornadaGroomingRepositoryInterface;
+use App\Application\Contracts\MascotaRepositoryInterface;
+use App\Application\Contracts\MascotaServiceInterface;
+use App\Application\Contracts\RazaRepositoryInterface;
+use App\Application\Contracts\RazaServiceInterface;
+use App\Application\Contracts\RecetaRepositoryInterface;
+use App\Application\Contracts\RecetaVetServiceInterface;
+use App\Application\Contracts\ReservaGroomingRepositoryInterface;
+use App\Application\Contracts\ReservaGroomingServiceInterface;
+use App\Application\Contracts\RoleRepositoryInterface;
+use App\Application\Contracts\RoleServiceInterface;
+use App\Application\Contracts\UserAdminRepositoryInterface;
+use App\Application\Contracts\UserAdminServiceInterface;
+use App\Application\Contracts\UserRepositoryInterface;
+use App\Application\Contracts\VacunaRepositoryInterface;
+use App\Application\Contracts\VacunaVetServiceInterface;
+use App\Application\Contracts\VeterinarioRepositoryInterface;
+use App\Application\Contracts\VeterinarioServiceInterface;
+use App\Application\Services\Auth\AuthService;
+use App\Application\Services\CitaService;
+use App\Application\Services\ClienteService;
+use App\Application\Services\ConsultaVetService;
+use App\Application\Services\DashboardService;
+use App\Application\Services\DesparasitacionVetService;
+use App\Application\Services\EspecieService;
+use App\Application\Services\ExpedienteService;
+use App\Application\Services\Grooming\GroomingService;
+use App\Application\Services\HospitalizacionVetService;
+use App\Application\Services\MascotaService;
+use App\Application\Services\RazaService;
+use App\Application\Services\RecetaVetService;
+use App\Application\Services\ReservaGroomingService;
+use App\Application\Services\RoleService;
+use App\Application\Services\UserAdminService;
+use App\Application\Services\VacunaVetService;
+use App\Application\Services\VeterinarioService;
+use App\Infrastructure\Persistence\Repositories\EloquentCitaRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentClienteRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentConsultaArchivoRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentConsultaMedicaRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentDesparasitacionRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentEspecieRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentExpedienteRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentGroomingRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentHospitalizacionRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentJornadaGroomingRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentMascotaRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentRazaRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentRecetaRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentReservaGroomingRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentRoleRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentUserAdminRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentUserRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentVacunaRepository;
+use App\Infrastructure\Persistence\Repositories\EloquentVeterinarioRepository;
+use Illuminate\Support\ServiceProvider;
+
+class RepositoryServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->bind(UserRepositoryInterface::class, EloquentUserRepository::class);
+        $this->app->bind(JornadaGroomingRepositoryInterface::class, EloquentJornadaGroomingRepository::class);
+        $this->app->bind(GroomingRepositoryInterface::class, EloquentGroomingRepository::class);
+        $this->app->bind(UserAdminRepositoryInterface::class, EloquentUserAdminRepository::class);
+        $this->app->bind(CitaRepositoryInterface::class, EloquentCitaRepository::class);
+        $this->app->bind(ClienteRepositoryInterface::class, EloquentClienteRepository::class);
+        $this->app->bind(MascotaRepositoryInterface::class, EloquentMascotaRepository::class);
+        $this->app->bind(EspecieRepositoryInterface::class, EloquentEspecieRepository::class);
+        $this->app->bind(RazaRepositoryInterface::class, EloquentRazaRepository::class);
+        $this->app->bind(VeterinarioRepositoryInterface::class, EloquentVeterinarioRepository::class);
+        $this->app->bind(ConsultaMedicaRepositoryInterface::class, EloquentConsultaMedicaRepository::class);
+        $this->app->bind(ExpedienteRepositoryInterface::class, EloquentExpedienteRepository::class);
+        $this->app->bind(VacunaRepositoryInterface::class, EloquentVacunaRepository::class);
+        $this->app->bind(DesparasitacionRepositoryInterface::class, EloquentDesparasitacionRepository::class);
+        $this->app->bind(HospitalizacionRepositoryInterface::class, EloquentHospitalizacionRepository::class);
+        $this->app->bind(ConsultaArchivoRepositoryInterface::class, EloquentConsultaArchivoRepository::class);
+        $this->app->bind(RecetaRepositoryInterface::class, EloquentRecetaRepository::class);
+        $this->app->bind(RoleRepositoryInterface::class, EloquentRoleRepository::class);
+        $this->app->bind(ReservaGroomingRepositoryInterface::class, EloquentReservaGroomingRepository::class);
+
+        $this->app->bind(AuthServiceInterface::class, AuthService::class);
+        $this->app->bind(GroomingServiceInterface::class, GroomingService::class);
+        $this->app->bind(UserAdminServiceInterface::class, UserAdminService::class);
+        $this->app->bind(CitaServiceInterface::class, CitaService::class);
+        $this->app->bind(ClienteServiceInterface::class, ClienteService::class);
+        $this->app->bind(MascotaServiceInterface::class, MascotaService::class);
+        $this->app->bind(EspecieServiceInterface::class, EspecieService::class);
+        $this->app->bind(RazaServiceInterface::class, RazaService::class);
+        $this->app->bind(VeterinarioServiceInterface::class, VeterinarioService::class);
+        $this->app->bind(ConsultaVetServiceInterface::class, ConsultaVetService::class);
+        $this->app->bind(VacunaVetServiceInterface::class, VacunaVetService::class);
+        $this->app->bind(DesparasitacionVetServiceInterface::class, DesparasitacionVetService::class);
+        $this->app->bind(HospitalizacionVetServiceInterface::class, HospitalizacionVetService::class);
+        $this->app->bind(RecetaVetServiceInterface::class, RecetaVetService::class);
+        $this->app->bind(ExpedienteServiceInterface::class, ExpedienteService::class);
+        $this->app->bind(DashboardServiceInterface::class, DashboardService::class);
+        $this->app->bind(RoleServiceInterface::class, RoleService::class);
+        $this->app->bind(ReservaGroomingServiceInterface::class, ReservaGroomingService::class);
+    }
+}
